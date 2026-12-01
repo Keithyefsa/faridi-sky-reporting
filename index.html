@@ -735,11 +735,10 @@ reportForm.addEventListener("submit", function(event) {
 
     message += "*FARIDI SKY ENERGY*\n";
     message += "> SYSTEM UPDATE FORMS\n";
-    
-    message += "REPORT TYPE: " + selected.title + "\n";
-    message += "SUBMITTED: " + new Date().toLocaleString() + "\n\n";
+    message += "RECORD TYPE: " + selected.title + "\n";
+    message += "Date: " + new Date().toLocaleString() + "\n\n";
 
-    message += "REPORT DETAILS\n";
+    message += "FORM DETAILS\n";
     message += "----------------------------\n";
 
     selected.fields.forEach(field => {
