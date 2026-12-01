@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087443">
+
+<title>Faridi Sky Energy | Staff Reporting</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px 12px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f3;
+    color: #172033;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.header {
+    background: #087443;
+    color: white;
+    text-align: center;
+    padding: 27px 15px;
+    border-radius: 15px 15px 0 0;
+}
+
+.header h2 {
+    margin: 0 0 9px;
+}
+
+.header p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.content {
+    background: white;
+    padding: 20px;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 15px #0000000c;
+}
+
+.intro {
+    background: #e9f6ee;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 16px 0 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d4ddd7;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #087443;
+    border-color: transparent;
+}
+
+.hint {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.form-section {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+.form-section h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.form-section p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    margin-top: 20px;
+    background: #087443;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #e5eee8;
+    color: #087443;
+    margin-top: 10px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none;
+}
+
+.required-note {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+    <h2>FARIDI SKY ENERGY</h2>
+    <p><strong>STAFF REPORTING PORTAL</strong></p>
+    <p>Share data to Keith for system update</p>
+</header>
+
+<main class="content">
+
+<div class="intro">
+    <strong>Welcome!</strong><br>
+    Use this page whenever you have a business update to report.
+
+    Select the appropriate reporting category, fill in the requested
+    information and submit it through WhatsApp.
+
+    Please provide accurate information. Do not guess missing figures.
+</div>
+
+<label for="staffName">Your name *</label>
+<input id="staffName" type="text" placeholder="Enter your full name" required>
+
+<label for="category">What are you reporting? *</label>
+<select id="category">
+    <option value="">-- Select an activity --</option>
+</select>
+
+<form id="reportForm" class="hidden">
+
+    <div class="form-section">
+        <h3 id="formTitle"></h3>
+        <p id="formDescription"></p>
+        <div id="fields"></div>
+    </div>
+
+    <p class="required-note">* Required information</p>
+
+    <button type="submit">
+        Submit report through WhatsApp
+    </button>
+
+    <button type="button" class="secondary" id="resetButton">
+        Clear this form
+    </button>
+
+</form>
+
+<div class="footer">
+    Faridi Sky Energy<br>
+    Internal staff communication and record keeping
+</div>
+
+</main>
+</div>
+
+<script>
+
+// WhatsApp destination number in international format.
+const WHATSAPP_NUMBER = "256746493603";
+
+const forms = {
+
+    expense: {
+        title: "Expense Record",
+        description: "Report any money spent on behalf of the business.",
+        fields: [
+            ["date", "Expense date", "date", true],
+            ["category", "Expense category", "select", true,
+                ["Rent", "Utilities", "Transport", "Salaries", "Statutory", "Other"]],
+            ["amount", "Amount spent (UGX)", "number", true],
+            ["description", "What was the money spent on?", "textarea", true],
+            ["method", "Payment method", "select", true,
+                ["Cash", "Bank", "Mobile Money", "Cheque", "Other"]],
+            ["reference", "Payment reference / transaction ID", "text", false],
+            ["paid_by", "Who made the payment?", "text", false],
+            ["receipt", "Is there a receipt or invoice?", "select", false, ["Yes", "No"]],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    purchase: {
+        title: "Purchase Order / Stock Purchase Request",
+        description: "Report goods ordered from a supplier.",
+        fields: [
+            ["date", "Order date", "date", true],
+            ["supplier", "Supplier name", "text", true],
+            ["items", "Items ordered", "textarea", true,
+                "Enter each item on a new line: Product | Quantity | Unit cost"],
+            ["total", "Estimated total (UGX)", "number", false],
+            ["due", "Expected payment due date", "date", false],
+            ["requested_by", "Requested by", "text", true],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    goods: {
+        title: "Goods Received / Delivery Verification",
+        description: "Report stock delivered by a supplier.",
+        fields: [
+            ["date", "Date received", "date", true],
+            ["supplier", "Supplier name", "text", true],
+            ["po", "Purchase order reference", "text", false],
+            ["delivery", "Delivery note / invoice reference", "text", false],
+            ["items", "Goods received", "textarea", true,
+                "Enter each item on a new line: Product | Quantity ordered | Quantity received"],
+            ["complete", "Was the delivery complete?", "select", true, ["Yes", "No"]],
+            ["damage", "Missing or damaged goods", "textarea", false],
+            ["received_by", "Received and checked by", "text", true],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    supplier_payment: {
+        title: "Supplier Payment",
+        description: "Report money paid to a supplier.",
+        fields: [
+            ["date", "Payment date", "date", true],
+            ["supplier", "Supplier name", "text", true],
+            ["purchase", "Purchase reference", "text", true],
+            ["amount", "Amount paid (UGX)", "number", true],
+            ["method", "Payment method", "select", true,
+                ["Cash", "Bank transfer", "Cheque", "Mobile Money"]],
+            ["reference", "Payment reference / transaction ID", "text", true],
+            ["type", "Payment type", "select", true,
+                ["Part payment", "Full settlement"]],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    sale: {
+        title: "Sales Record",
+        description: "Report a completed sale, including credit sales.",
+        fields: [
+            ["date", "Sale date", "date", true],
+            ["customer", "Customer name", "text", true],
+            ["phone", "Customer phone number", "text", false],
+            ["items", "Items sold", "textarea", true,
+                "Enter each item on a new line: Product | Quantity | Selling price"],
+            ["subtotal", "Subtotal (UGX)", "number", false],
+            ["tax", "Tax, if applicable (UGX)", "number", false],
+            ["total", "Total sale amount (UGX)", "number", true],
+            ["paid", "Amount received (UGX)", "number", true],
+            ["method", "Payment method", "select", false,
+                ["Cash", "Mobile Money", "Bank", "Card", "Credit", "Other"]],
+            ["reference", "Sale / invoice reference", "text", false],
+            ["handled_by", "Person who handled the sale", "text", true],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    collection: {
+        title: "Customer Payment / Credit Collection",
+        description: "Use this when a customer pays money against an earlier credit sale.",
+        fields: [
+            ["date", "Payment date", "date", true],
+            ["customer", "Customer name", "text", true],
+            ["phone", "Customer phone number", "text", false],
+            ["sale", "Original sale / invoice reference", "text", true],
+            ["amount", "Amount received (UGX)", "number", true],
+            ["method", "Payment method", "select", true,
+                ["Cash", "Mobile Money", "Bank", "Card"]],
+            ["reference", "Transaction reference", "text", false],
+            ["received_by", "Received by", "text", true],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    movement: {
+        title: "Stock Movement / Adjustment",
+        description: "Report stock entering or leaving the store outside normal sales or purchases.",
+        fields: [
+            ["date", "Movement date", "date", true],
+            ["type", "Movement type", "select", true, ["Stock in", "Stock out"]],
+            ["product", "Product name / code", "text", true],
+            ["quantity", "Quantity moved", "number", true],
+            ["reason", "Reason / reference", "textarea", true],
+            ["recorded_by", "Recorded by", "text", true],
+            ["checked_by", "Checked by", "text", false],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    stocktake: {
+        title: "Physical Stock Take",
+        description: "Report the actual quantities counted in the store.",
+        fields: [
+            ["date", "Stock take date", "date", true],
+            ["location", "Store / location", "text", false],
+            ["items", "Physical stock count", "textarea", true,
+                "Enter each item on a new line: Product | System quantity | Actual quantity"],
+            ["reason", "Explain any differences found", "textarea", false],
+            ["counted_by", "Counted by", "text", true],
+            ["entered_by", "Entered by", "text", true],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    customer: {
+        title: "Customer Registration",
+        description: "Report a new customer who needs to be added to the system.",
+        fields: [
+            ["name", "Customer name", "text", true],
+            ["phone", "Phone number", "text", false],
+            ["email", "Email address", "email", false],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    supplier: {
+        title: "Supplier Registration",
+        description: "Report a new supplier for registration.",
+        fields: [
+            ["name", "Supplier name", "text", true],
+            ["contact", "Contact person", "text", false],
+            ["phone", "Phone number", "text", false],
+            ["email", "Email address", "email", false],
+            ["address", "Supplier address", "text", false],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    product: {
+        title: "Product Registration",
+        description: "Provide details of a new product to be added to the catalogue.",
+        fields: [
+            ["name", "Product name", "text", true],
+            ["code", "Product code / SKU", "text", true],
+            ["barcode", "Barcode", "text", false],
+            ["category", "Product category", "text", false],
+            ["cost", "Unit cost (UGX)", "number", false],
+            ["selling", "Selling price (UGX)", "number", true],
+            ["quantity", "Opening stock quantity", "number", true],
+            ["reorder", "Reorder level", "number", false],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    attendance: {
+        title: "Staff Attendance",
+        description: "Report staff attendance for the day.",
+        fields: [
+            ["date", "Attendance date", "date", true],
+            ["employee", "Employee name", "text", true],
+            ["status", "Attendance status", "select", true,
+                ["Present", "Absent", "Late", "On leave"]],
+            ["reason", "Note / explanation", "textarea", false]
+        ]
+    },
+
+    leave: {
+        title: "Leave Request",
+        description: "Report a staff leave request or its decision.",
+        fields: [
+            ["employee", "Employee name", "text", true],
+            ["type", "Leave type", "select", true,
+                ["Annual", "Sick", "Maternity", "Paternity", "Compassionate", "Unpaid"]],
+            ["start", "Start date", "date", true],
+            ["end", "End date", "date", true],
+            ["reason", "Reason for leave", "textarea", true],
+            ["decision", "Decision, if already made", "select", false,
+                ["Pending", "Approved", "Rejected"]],
+            ["decided_by", "Approved / rejected by", "text", false]
+        ]
+    },
+
+    asset: {
+        title: "Business Asset Register",
+        description: "Report a business asset that needs to be recorded or updated.",
+        fields: [
+            ["name", "Asset name", "text", true],
+            ["code", "Asset code", "text", false],
+            ["serial", "Serial number", "text", false],
+            ["location", "Current location", "text", false],
+            ["custodian", "Person responsible", "text", false],
+            ["date", "Purchase date", "date", false],
+            ["cost", "Purchase cost (UGX)", "number", false],
+            ["condition", "Condition", "select", false,
+                ["New", "Good", "Fair", "Poor"]],
+            ["status", "Asset status", "select", false,
+                ["In use", "In store", "Under repair", "Disposed", "Lost"]],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    },
+
+    general: {
+        title: "General Business Update",
+        description: "Use this for important information that does not fit another category.",
+        fields: [
+            ["date", "Date of update", "date", true],
+            ["subject", "What is the update about?", "text", true],
+            ["details", "Explain the update clearly", "textarea", true],
+            ["action", "Action required, if any", "textarea", false],
+            ["notes", "Additional information", "textarea", false]
+        ]
+    }
+};
+
+const category = document.getElementById("category");
+const form = document.getElementById("reportForm");
+const fieldsContainer = document.getElementById("fields");
+
+Object.keys(forms).forEach(key => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = forms[key].title;
+    category.appendChild(option);
+});
+
+function addField(field) {
+    const [id, label, type, required, extra] = field;
+
+    const wrapper = document.createElement("div");
+
+    const labelElement = document.createElement("label");
+    labelElement.htmlFor = "field_" + id;
+    labelElement.textContent = label + (required ? " *" : "");
+
+    let input;
+
+    if (type === "select") {
+        input = document.createElement("select");
+
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = "-- Select an option --";
+        input.appendChild(empty);
+
+        extra.forEach(item => {
+            const option = document.createElement("option");
+            option.value = item;
+            option.textContent = item;
+            input.appendChild(option);
+        });
+
+    } else if (type === "textarea") {
+        input = document.createElement("textarea");
+        if (extra) {
+            input.placeholder = extra;
+        }
+    } else {
+        input = document.createElement("input");
+        input.type = type;
+    }
+
+    input.id = "field_" + id;
+    input.name = id;
+    input.required = required;
+
+    if (type === "number") {
+        input.min = "0";
+        input.step = "any";
+    }
+
+    wrapper.appendChild(labelElement);
+    wrapper.appendChild(input);
+
+    fieldsContainer.appendChild(wrapper);
+}
+
+category.addEventListener("change", function() {
+    const selected = forms[this.value];
+
+    fieldsContainer.innerHTML = "";
+    form.reset();
+
+    if (!selected) {
+        form.classList.add("hidden");
+        return;
+    }
+
+    document.getElementById("formTitle").textContent = selected.title;
+    document.getElementById("formDescription").textContent = selected.description;
+
+    selected.fields.forEach(addField);
+
+    form.classList.remove("hidden");
+});
+
+document.getElementById("resetButton").addEventListener("click", function() {
+    form.reset();
+});
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const staffName = document.getElementById("staffName").value.trim();
+    const selectedKey = category.value;
+    const selected = forms[selectedKey];
+
+    if (!staffName || !selected) {
+        alert("Please enter your name and select a reporting category.");
+        return;
+    }
+
+    let message = "";
+
+    message += "FARIDI SKY ENERGY\n";
+    message += "STAFF REPORTING FORM\n";
+    message += "============================\n\n";
+
+    message += "REPORT TYPE: " + selected.title + "\n";
+    message += "REPORTED BY: " + staffName + "\n";
+    message += "SUBMITTED: " + new Date().toLocaleString() + "\n\n";
+
+    message += "REPORT DETAILS\n";
+    message += "----------------------------\n";
+
+    selected.fields.forEach(field => {
+        const id = field[0];
+        const label = field[1];
+        const input = document.getElementById("field_" + id);
+
+        if (input && input.value.trim()) {
+            message += label + ": " + input.value.trim() + "\n";
+        }
+    });
+
+    message += "\n----------------------------\n";
+    message += "Please review and update the management system.\n";
+
+    const whatsappURL =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.location.href = whatsappURL;
+});
+
+</script>
+
+</body>
+</html>
