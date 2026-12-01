@@ -1,115 +1,177 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#0b1220">
 
 <title>Faridi Sky Energy | Update Forms</title>
 
 <style>
 :root {
-    --primary: #111827;
-    --secondary: #263449;
-    --accent: #16a34a;
-    --accent-hover: #15803d;
-    --background: #f3f5f8;
-    --surface: #ffffff;
-    --text: #172033;
-    --muted: #64748b;
-    --border: #dce2e9;
+    --bg: #0b1220;
+    --bg-deep: #070c17;
+    --card: rgba(16, 30, 58, 0.78);
+    --card-solid: #101e3a;
+    --field: rgba(7, 12, 23, 0.65);
+    --border: #1f3258;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --cyan-dark: #0ea5c4;
+    --red: #ef2b2d;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    color-scheme: dark;
+}
+
 body {
     margin: 0;
-    padding: 18px 12px;
-    font-family: Arial, sans-serif;
-    background: var(--background);
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
     color: var(--text);
+    background: var(--bg);
 }
 
-.container {
-    max-width: 650px;
-    margin: 20px auto;
-}
-
-.header {
-    background: linear-gradient(135deg, #111827, #263449);
-    color: white;
+/* ---------- Top bar ---------- */
+.topbar {
     text-align: center;
-    padding: 32px 18px;
-    border-radius: 15px 15px 0 0;
-    border-bottom: 4px solid var(--accent);
+    padding: 14px 16px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
 }
 
-.header h1 {
-    margin: 0 0 12px;
-    font-size: 25px;
+.logo {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 700;
     letter-spacing: 1px;
+    text-shadow: 0 0 22px rgba(34, 211, 238, 0.25);
 }
 
-.header h3 {
-    margin: 0 0 10px;
-    font-size: 17px;
+.logo .red {
+    color: var(--red);
 }
 
-.header p {
-    margin: 5px 0;
+.logo .cyan {
+    color: var(--cyan);
+}
+
+.tagline {
+    margin: 6px 0 0;
     font-size: 14px;
-    color: #e2e8f0;
+    color: var(--muted);
 }
 
-.content {
-    background: var(--surface);
-    padding: 22px;
-    border-radius: 0 0 15px 15px;
-    box-shadow: 0 5px 25px #11182712;
+/* ---------- Page background with neon streak ---------- */
+.stage {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 16px 40px;
+    background:
+        radial-gradient(ellipse at 85% 0%, rgba(14, 116, 190, 0.55), transparent 55%),
+        radial-gradient(ellipse at 10% 100%, rgba(34, 211, 238, 0.10), transparent 50%),
+        linear-gradient(180deg, #0a1a33 0%, var(--bg-deep) 100%);
 }
 
-.intro {
-    background: #eef2f7;
-    border-left: 4px solid var(--accent);
-    padding: 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 22px;
+.stage::before {
+    content: "";
+    position: absolute;
+    top: 70px;
+    right: -60px;
+    width: 520px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #7dd3fc, #e0f2fe);
+    box-shadow: 0 0 18px 4px rgba(56, 189, 248, 0.55);
+    transform: rotate(-24deg);
+    transform-origin: right center;
+    opacity: 0.7;
+    pointer-events: none;
 }
 
-.intro strong {
-    color: var(--primary);
-    font-size: 16px;
+.wrap {
+    position: relative;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* ---------- Section label ---------- */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 18px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--cyan);
+}
+
+.eyebrow::before {
+    content: "";
+    width: 46px;
+    height: 2px;
+    background: var(--cyan);
+}
+
+/* ---------- Glass card ---------- */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 24px 20px 26px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
 
 label {
     display: block;
-    font-weight: bold;
+    font-weight: 600;
     font-size: 14px;
-    margin: 17px 0 8px;
+    margin: 18px 0 8px;
+    color: var(--text);
+}
+
+.card > label:first-child {
+    margin-top: 0;
 }
 
 input,
 select,
 textarea {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 15px;
-    background: white;
+    background: var(--field);
     color: var(--text);
     font-family: inherit;
+}
+
+select option {
+    background: var(--card-solid);
+    color: var(--text);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #5f7090;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--cyan);
+    outline-offset: 1px;
     border-color: transparent;
 }
 
@@ -118,21 +180,24 @@ textarea {
     resize: vertical;
 }
 
+/* ---------- Selected form ---------- */
 .form-section {
     border-top: 1px solid var(--border);
-    margin-top: 23px;
-    padding-top: 17px;
+    margin-top: 24px;
+    padding-top: 20px;
 }
 
 .form-section h3 {
-    font-size: 19px;
-    color: var(--primary);
-    margin-bottom: 7px;
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    color: #fff;
 }
 
 .form-section p {
+    margin: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -143,129 +208,145 @@ textarea {
     margin-top: 6px;
 }
 
+.required-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 18px 0 0;
+}
+
+/* ---------- Buttons ---------- */
 button {
     width: 100%;
     border: none;
-    border-radius: 9px;
-    padding: 15px;
-    margin-top: 22px;
-    background: var(--accent);
-    color: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+    color: #04121f;
     font-size: 16px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
+    transition: filter 0.15s ease;
 }
 
 button:hover {
-    background: var(--accent-hover);
+    filter: brightness(1.08);
+}
+
+button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
 
 button.secondary {
-    background: #e8edf2;
-    color: var(--primary);
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
     margin-top: 10px;
 }
+#submitButton {
+    background: #25D366;
+    color: black;
+}
 
+#submitButton:hover {
+    background: #1ebe5b;
+    filter: none;
+}
 button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-.footer {
-    text-align: center;
+.notice {
     font-size: 12px;
     color: var(--muted);
-    margin-top: 23px;
-    line-height: 1.7;
-}
-
-.required-note {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 15px;
+    margin: 14px 0 0;
+    line-height: 1.6;
 }
 
 .hidden {
     display: none;
 }
 
-.notice {
+/* ---------- Footer ---------- */
+.footer {
+    text-align: center;
     font-size: 12px;
     color: var(--muted);
-    margin-top: 12px;
-    line-height: 1.5;
+    padding: 22px 16px 30px;
+    line-height: 1.7;
+    background: var(--bg-deep);
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 420px) {
+    .logo { font-size: 20px; }
+    .eyebrow { letter-spacing: 4px; font-size: 14px; }
+    .card { padding: 20px 16px 22px; border-radius: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
-<header class="header">
-    <h1>FARIDI SKY ENERGY</h1>
-    <h3>FORMS WITH REQUIRED PATICULARS</h3>
-    <p>Share data to Keith for system update</p>
+<header class="topbar">
+    <h1 class="logo"><span class="white">FARIDI SKY ENERGY</span></h1>
+    <p class="tagline">FORMS WITH REQUIRED PARTICULARS</p>
+  <p class="tagline">Share updates to keith</p>
 </header>
 
-<main class="content">
+<div class="stage">
+<div class="wrap">
 
-    <div class="intro">
-        <strong>Welcome!</strong><br>
-        Use this page whenever you have a business update to report.
+    <h2 class="eyebrow">SYSTEM UPDATE</h2>
 
-        Select the appropriate form, provide the requested information
-        and submit it through WhatsApp.
+    <main class="card">
 
-       Kindly provide accurate information.
-    </div>
+        <label for="category">Select Form *</label>
+        <select id="category" required>
+            <option value="">-- Choose a form --</option>
+        </select>
 
-    <label for="staffName">Your name *</label>
-    <input
-        id="staffName"
-        type="text"
-        placeholder="Enter your full name"
-        autocomplete="name"
-        required
-    >
+        <form id="reportForm" class="hidden">
 
-    <label for="category">Select Form *</label>
-    <select id="category" required>
-        <option value="">-- Choose a form --</option>
-    </select>
+            <div class="form-section">
+                <h3 id="formTitle"></h3>
+                <p id="formDescription"></p>
+                <div id="fields"></div>
+            </div>
 
-    <form id="reportForm" class="hidden">
+            <p class="required-note">* Required information</p>
 
-        <div class="form-section">
-            <h3 id="formTitle"></h3>
-            <p id="formDescription"></p>
-            <div id="fields"></div>
-        </div>
+            <button type="submit" id="submitButton">
+                Submit via WhatsApp
+            </button>
 
-        <p class="required-note">* Required information</p>
+            <button type="button" class="secondary" id="resetButton">
+                Clear Form
+            </button>
 
-        <button type="submit" id="submitButton">
-            Submit Report Through WhatsApp
-        </button>
+            <p class="notice">
+                After submitting, WhatsApp will open with your report prepared.
+                Please check the details and tap Send.
+            </p>
 
-        <button type="button" class="secondary" id="resetButton">
-            Clear Form
-        </button>
+        </form>
 
-        <p class="notice">
-            After submitting, WhatsApp will open with your report prepared.
-            Please check the details and tap Send.
-        </p>
+    </main>
 
-    </form>
-
-    <div class="footer">
-        Faridi Sky Energy<br>
-        Internal staff communication and record keeping
-    </div>
-
-</main>
 </div>
+</div>
+
+<footer class="footer">
+    Faridi Sky Energy<br>
+    Internal staff communication and record keeping<br>
+  <a href="https://yefsatech.online">YefsaTech</a>
+</footer>
 
 <script>
 
@@ -372,7 +453,7 @@ const forms = {
             ["phone", "Customer phone number", "text", false],
             ["sale", "Original sale / invoice reference", "text", true],
             ["amount", "Amount received (UGX)", "number", true],
-            ["method", "Payment method", "select", true, 
+            ["method", "Payment method", "select", true,
                 ["Cash", "Mobile Money", "Bank", "Card"]],
             ["reference", "Transaction reference", "text", false],
             ["received_by", "Received by", "text", true],
@@ -624,14 +705,10 @@ reportForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const staffName =
-        document.getElementById("staffName").value.trim();
+    const selected = forms[category.value];
 
-    const selectedKey = category.value;
-    const selected = forms[selectedKey];
-
-    if (!staffName || !selected) {
-        alert("Please enter your name and select a form.");
+    if (!selected) {
+        alert("Please select a form.");
         return;
     }
 
@@ -661,7 +738,6 @@ reportForm.addEventListener("submit", function(event) {
     message += "============================\n\n";
 
     message += "REPORT TYPE: " + selected.title + "\n";
-    message += "REPORTED BY: " + staffName + "\n";
     message += "SUBMITTED: " + new Date().toLocaleString() + "\n\n";
 
     message += "REPORT DETAILS\n";
