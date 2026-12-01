@@ -4,11 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087443">
+<meta name="theme-color" content="#111827">
 
-<title>Faridi Sky Energy | Staff Reporting</title>
+<title>Faridi Sky Energy | Reporting Forms</title>
 
 <style>
+:root {
+    --primary: #111827;
+    --secondary: #263449;
+    --accent: #16a34a;
+    --accent-hover: #15803d;
+    --background: #f3f5f8;
+    --surface: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #dce2e9;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -17,97 +29,118 @@ body {
     margin: 0;
     padding: 18px 12px;
     font-family: Arial, sans-serif;
-    background: #f1f5f3;
-    color: #172033;
+    background: var(--background);
+    color: var(--text);
 }
 
 .container {
     max-width: 650px;
-    margin: auto;
+    margin: 20px auto;
 }
 
 .header {
-    background: #087443;
+    background: linear-gradient(135deg, #111827, #263449);
     color: white;
     text-align: center;
-    padding: 27px 15px;
+    padding: 32px 18px;
     border-radius: 15px 15px 0 0;
+    border-bottom: 4px solid var(--accent);
 }
 
-.header h2 {
-    margin: 0 0 9px;
+.header h1 {
+    margin: 0 0 12px;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.header h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
 }
 
 .header p {
     margin: 5px 0;
     font-size: 14px;
+    color: #e2e8f0;
 }
 
 .content {
-    background: white;
-    padding: 20px;
+    background: var(--surface);
+    padding: 22px;
     border-radius: 0 0 15px 15px;
-    box-shadow: 0 4px 15px #0000000c;
+    box-shadow: 0 5px 25px #11182712;
 }
 
 .intro {
-    background: #e9f6ee;
-    padding: 14px;
-    border-radius: 9px;
+    background: #eef2f7;
+    border-left: 4px solid var(--accent);
+    padding: 16px;
+    border-radius: 8px;
     font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 20px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.intro strong {
+    color: var(--primary);
+    font-size: 16px;
 }
 
 label {
     display: block;
     font-weight: bold;
     font-size: 14px;
-    margin: 16px 0 7px;
+    margin: 17px 0 8px;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
     width: 100%;
     padding: 13px;
-    border: 1px solid #d4ddd7;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 15px;
     background: white;
+    color: var(--text);
     font-family: inherit;
 }
 
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--accent);
+    border-color: transparent;
+}
+
 textarea {
-    min-height: 95px;
+    min-height: 100px;
     resize: vertical;
 }
 
-input:focus, select:focus, textarea:focus {
-    outline: 2px solid #087443;
-    border-color: transparent;
+.form-section {
+    border-top: 1px solid var(--border);
+    margin-top: 23px;
+    padding-top: 17px;
+}
+
+.form-section h3 {
+    font-size: 19px;
+    color: var(--primary);
+    margin-bottom: 7px;
+}
+
+.form-section p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .hint {
     font-size: 12px;
-    color: #64748b;
+    color: var(--muted);
     line-height: 1.5;
     margin-top: 6px;
-}
-
-.form-section {
-    border-top: 1px solid #e5e7eb;
-    margin-top: 20px;
-    padding-top: 15px;
-}
-
-.form-section h3 {
-    font-size: 17px;
-    margin-bottom: 6px;
-}
-
-.form-section p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.5;
 }
 
 button {
@@ -115,36 +148,52 @@ button {
     border: none;
     border-radius: 9px;
     padding: 15px;
-    margin-top: 20px;
-    background: #087443;
+    margin-top: 22px;
+    background: var(--accent);
     color: white;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 }
 
+button:hover {
+    background: var(--accent-hover);
+}
+
 button.secondary {
-    background: #e5eee8;
-    color: #087443;
+    background: #e8edf2;
+    color: var(--primary);
     margin-top: 10px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .footer {
     text-align: center;
     font-size: 12px;
-    color: #64748b;
-    margin-top: 20px;
-    line-height: 1.6;
+    color: var(--muted);
+    margin-top: 23px;
+    line-height: 1.7;
+}
+
+.required-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 15px;
 }
 
 .hidden {
     display: none;
 }
 
-.required-note {
+.notice {
     font-size: 12px;
-    color: #64748b;
-    margin-top: 10px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.5;
 }
 </style>
 </head>
@@ -154,62 +203,72 @@ button.secondary {
 <div class="container">
 
 <header class="header">
-    <h2>FARIDI SKY ENERGY</h2>
-    <p><strong>STAFF REPORTING PORTAL</strong></p>
+    <h1>FARIDI SKY ENERGY</h1>
+    <h3>STAFF REPORTING FORMS</h3>
     <p>Share data to Keith for system update</p>
 </header>
 
 <main class="content">
 
-<div class="intro">
-    <strong>Welcome!</strong><br>
-    Use this page whenever you have a business update to report.
+    <div class="intro">
+        <strong>Welcome!</strong><br>
+        Use this page whenever you have a business update to report.
 
-    Select the appropriate reporting category, fill in the requested
-    information and submit it through WhatsApp.
+        Select the appropriate form, provide the requested information
+        and submit it through WhatsApp.
 
-    Please provide accurate information. Do not guess missing figures.
-</div>
-
-<label for="staffName">Your name *</label>
-<input id="staffName" type="text" placeholder="Enter your full name" required>
-
-<label for="category">What are you reporting? *</label>
-<select id="category">
-    <option value="">-- Select an activity --</option>
-</select>
-
-<form id="reportForm" class="hidden">
-
-    <div class="form-section">
-        <h3 id="formTitle"></h3>
-        <p id="formDescription"></p>
-        <div id="fields"></div>
+        Please provide accurate information. Do not guess missing figures.
     </div>
 
-    <p class="required-note">* Required information</p>
+    <label for="staffName">Your name *</label>
+    <input
+        id="staffName"
+        type="text"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        required
+    >
 
-    <button type="submit">
-        Submit report through WhatsApp
-    </button>
+    <label for="category">Select Form *</label>
+    <select id="category" required>
+        <option value="">-- Choose a form --</option>
+    </select>
 
-    <button type="button" class="secondary" id="resetButton">
-        Clear this form
-    </button>
+    <form id="reportForm" class="hidden">
 
-</form>
+        <div class="form-section">
+            <h3 id="formTitle"></h3>
+            <p id="formDescription"></p>
+            <div id="fields"></div>
+        </div>
 
-<div class="footer">
-    Faridi Sky Energy<br>
-    Internal staff communication and record keeping
-</div>
+        <p class="required-note">* Required information</p>
+
+        <button type="submit" id="submitButton">
+            Submit Report Through WhatsApp
+        </button>
+
+        <button type="button" class="secondary" id="resetButton">
+            Clear Form
+        </button>
+
+        <p class="notice">
+            After submitting, WhatsApp will open with your report prepared.
+            Please check the details and tap Send.
+        </p>
+
+    </form>
+
+    <div class="footer">
+        Faridi Sky Energy<br>
+        Internal staff communication and record keeping
+    </div>
 
 </main>
 </div>
 
 <script>
 
-// WhatsApp destination number in international format.
 const WHATSAPP_NUMBER = "256746493603";
 
 const forms = {
@@ -227,7 +286,8 @@ const forms = {
                 ["Cash", "Bank", "Mobile Money", "Cheque", "Other"]],
             ["reference", "Payment reference / transaction ID", "text", false],
             ["paid_by", "Who made the payment?", "text", false],
-            ["receipt", "Is there a receipt or invoice?", "select", false, ["Yes", "No"]],
+            ["receipt", "Is there a receipt or invoice?", "select", false,
+                ["Yes", "No"]],
             ["notes", "Additional information", "textarea", false]
         ]
     },
@@ -239,7 +299,7 @@ const forms = {
             ["date", "Order date", "date", true],
             ["supplier", "Supplier name", "text", true],
             ["items", "Items ordered", "textarea", true,
-                "Enter each item on a new line: Product | Quantity | Unit cost"],
+                "One item per line: Product | Quantity | Unit cost"],
             ["total", "Estimated total (UGX)", "number", false],
             ["due", "Expected payment due date", "date", false],
             ["requested_by", "Requested by", "text", true],
@@ -256,8 +316,9 @@ const forms = {
             ["po", "Purchase order reference", "text", false],
             ["delivery", "Delivery note / invoice reference", "text", false],
             ["items", "Goods received", "textarea", true,
-                "Enter each item on a new line: Product | Quantity ordered | Quantity received"],
-            ["complete", "Was the delivery complete?", "select", true, ["Yes", "No"]],
+                "One item per line: Product | Quantity ordered | Quantity received"],
+            ["complete", "Was the delivery complete?", "select", true,
+                ["Yes", "No"]],
             ["damage", "Missing or damaged goods", "textarea", false],
             ["received_by", "Received and checked by", "text", true],
             ["notes", "Additional information", "textarea", false]
@@ -289,7 +350,7 @@ const forms = {
             ["customer", "Customer name", "text", true],
             ["phone", "Customer phone number", "text", false],
             ["items", "Items sold", "textarea", true,
-                "Enter each item on a new line: Product | Quantity | Selling price"],
+                "One item per line: Product | Quantity | Selling price"],
             ["subtotal", "Subtotal (UGX)", "number", false],
             ["tax", "Tax, if applicable (UGX)", "number", false],
             ["total", "Total sale amount (UGX)", "number", true],
@@ -304,7 +365,7 @@ const forms = {
 
     collection: {
         title: "Customer Payment / Credit Collection",
-        description: "Use this when a customer pays money against an earlier credit sale.",
+        description: "Report money received against an earlier credit sale.",
         fields: [
             ["date", "Payment date", "date", true],
             ["customer", "Customer name", "text", true],
@@ -324,7 +385,8 @@ const forms = {
         description: "Report stock entering or leaving the store outside normal sales or purchases.",
         fields: [
             ["date", "Movement date", "date", true],
-            ["type", "Movement type", "select", true, ["Stock in", "Stock out"]],
+            ["type", "Movement type", "select", true,
+                ["Stock in", "Stock out"]],
             ["product", "Product name / code", "text", true],
             ["quantity", "Quantity moved", "number", true],
             ["reason", "Reason / reference", "textarea", true],
@@ -336,12 +398,12 @@ const forms = {
 
     stocktake: {
         title: "Physical Stock Take",
-        description: "Report the actual quantities counted in the store.",
+        description: "Report actual quantities counted in the store.",
         fields: [
             ["date", "Stock take date", "date", true],
             ["location", "Store / location", "text", false],
             ["items", "Physical stock count", "textarea", true,
-                "Enter each item on a new line: Product | System quantity | Actual quantity"],
+                "One item per line: Product | System quantity | Actual quantity"],
             ["reason", "Explain any differences found", "textarea", false],
             ["counted_by", "Counted by", "text", true],
             ["entered_by", "Entered by", "text", true],
@@ -407,7 +469,8 @@ const forms = {
         fields: [
             ["employee", "Employee name", "text", true],
             ["type", "Leave type", "select", true,
-                ["Annual", "Sick", "Maternity", "Paternity", "Compassionate", "Unpaid"]],
+                ["Annual", "Sick", "Maternity", "Paternity",
+                 "Compassionate", "Unpaid"]],
             ["start", "Start date", "date", true],
             ["end", "End date", "date", true],
             ["reason", "Reason for leave", "textarea", true],
@@ -449,8 +512,10 @@ const forms = {
     }
 };
 
+
+// Populate the form selection menu.
 const category = document.getElementById("category");
-const form = document.getElementById("reportForm");
+const reportForm = document.getElementById("reportForm");
 const fieldsContainer = document.getElementById("fields");
 
 Object.keys(forms).forEach(key => {
@@ -460,6 +525,8 @@ Object.keys(forms).forEach(key => {
     category.appendChild(option);
 });
 
+
+// Build individual form fields.
 function addField(field) {
     const [id, label, type, required, extra] = field;
 
@@ -488,9 +555,11 @@ function addField(field) {
 
     } else if (type === "textarea") {
         input = document.createElement("textarea");
+
         if (extra) {
             input.placeholder = extra;
         }
+
     } else {
         input = document.createElement("input");
         input.type = type;
@@ -508,48 +577,87 @@ function addField(field) {
     wrapper.appendChild(labelElement);
     wrapper.appendChild(input);
 
+    if (extra && type === "textarea") {
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.textContent = extra;
+        wrapper.appendChild(hint);
+    }
+
     fieldsContainer.appendChild(wrapper);
 }
 
+
+// Display the selected form.
 category.addEventListener("change", function() {
-    const selected = forms[this.value];
 
     fieldsContainer.innerHTML = "";
-    form.reset();
+    reportForm.reset();
+
+    const selected = forms[this.value];
 
     if (!selected) {
-        form.classList.add("hidden");
+        reportForm.classList.add("hidden");
         return;
     }
 
-    document.getElementById("formTitle").textContent = selected.title;
-    document.getElementById("formDescription").textContent = selected.description;
+    document.getElementById("formTitle").textContent =
+        selected.title;
+
+    document.getElementById("formDescription").textContent =
+        selected.description;
 
     selected.fields.forEach(addField);
 
-    form.classList.remove("hidden");
+    reportForm.classList.remove("hidden");
 });
 
+
+// Clear the current form.
 document.getElementById("resetButton").addEventListener("click", function() {
-    form.reset();
+    reportForm.reset();
 });
 
-form.addEventListener("submit", function(event) {
+
+// Prepare the WhatsApp report.
+reportForm.addEventListener("submit", function(event) {
+
     event.preventDefault();
 
-    const staffName = document.getElementById("staffName").value.trim();
+    const staffName =
+        document.getElementById("staffName").value.trim();
+
     const selectedKey = category.value;
     const selected = forms[selectedKey];
 
     if (!staffName || !selected) {
-        alert("Please enter your name and select a reporting category.");
+        alert("Please enter your name and select a form.");
         return;
+    }
+
+    // Validate all required fields.
+    for (const field of selected.fields) {
+        const input = document.getElementById("field_" + field[0]);
+
+        if (field[3] && (!input || !input.value.trim())) {
+            alert("Please complete: " + field[1]);
+            if (input) input.focus();
+            return;
+        }
+
+        if (input && input.type === "number" &&
+            input.value.trim() !== "" &&
+            Number(input.value) < 0) {
+            alert(field[1] + " cannot be negative.");
+            input.focus();
+            return;
+        }
     }
 
     let message = "";
 
     message += "FARIDI SKY ENERGY\n";
-    message += "STAFF REPORTING FORM\n";
+    message += "STAFF REPORTING FORMS\n";
     message += "============================\n\n";
 
     message += "REPORT TYPE: " + selected.title + "\n";
@@ -560,6 +668,7 @@ form.addEventListener("submit", function(event) {
     message += "----------------------------\n";
 
     selected.fields.forEach(field => {
+
         const id = field[0];
         const label = field[1];
         const input = document.getElementById("field_" + id);
@@ -567,6 +676,7 @@ form.addEventListener("submit", function(event) {
         if (input && input.value.trim()) {
             message += label + ": " + input.value.trim() + "\n";
         }
+
     });
 
     message += "\n----------------------------\n";
@@ -578,7 +688,9 @@ form.addEventListener("submit", function(event) {
         "?text=" +
         encodeURIComponent(message);
 
+    // Open WhatsApp with the completed report.
     window.location.href = whatsappURL;
+
 });
 
 </script>
