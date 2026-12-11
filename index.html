@@ -2,354 +2,123 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
-
-<title>Faridi Sky Energy | Update Forms</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Faridi Sky Energy | Update Assistant</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-    --bg: #0b1220;
-    --bg-deep: #070c17;
-    --card: rgba(16, 30, 58, 0.78);
-    --card-solid: #101e3a;
-    --field: rgba(7, 12, 23, 0.65);
-    --border: #1f3258;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --cyan: #22d3ee;
-    --cyan-dark: #0ea5c4;
-    --red: #ef2b2d;
+:root{
+  --blue:#1c1f9c; --blue-soft:#eef0ff; --orange:#f26a1b; --orange-soft:#fff1e8;
+  --bg:#f7f8fc; --surface:#fff; --text:#121528; --muted:#667085; --border:#e4e7f1;
+  --wa:#25D366; --radius:18px;
 }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);
+  background:radial-gradient(900px 420px at 15% -10%,rgba(28,31,156,.09),transparent 60%),
+             radial-gradient(700px 380px at 100% 0%,rgba(242,106,27,.10),transparent 60%),var(--bg);}
+.app{max-width:760px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
 
-* {
-    box-sizing: border-box;
-}
+/* header */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(247,248,252,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:30px;width:auto;display:block}
+.brand b{font-family:Sora,sans-serif;font-size:15px;letter-spacing:.2px}
+.brand b span{color:var(--orange)}
+.new{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font:500 13px Inter,sans-serif;cursor:pointer}
+.new:hover{border-color:var(--blue);color:var(--blue)}
+.new.hidden{visibility:hidden}
 
-html {
-    color-scheme: dark;
-}
+/* thread */
+.thread{flex:1;padding:22px 16px 140px}
+.hero{text-align:center;padding:18px 0 8px}
+.hero .logo{width:min(300px,78%);height:auto;margin:0 auto 14px;display:block}
+.hero h1{margin:0 0 8px;font:700 clamp(24px,6vw,32px)/1.2 Sora,sans-serif;letter-spacing:-.3px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 auto;max-width:460px;color:var(--muted);font-size:15px;line-height:1.55}
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    color: var(--text);
-    background: var(--bg);
-}
+.group{margin-top:22px}
+.group h2{margin:0 0 10px;font:600 12px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.chip{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:13px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface);
+  color:var(--text);font:500 13.5px/1.3 Inter,sans-serif;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
+.chip .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--blue-soft);display:grid;place-items:center;font-size:17px}
+.chip:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(28,31,156,.10);transform:translateY(-1px)}
+.chip:focus-visible,.new:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media(min-width:620px){.chips{grid-template-columns:repeat(3,1fr)}}
 
-/* ---------- Top bar ---------- */
-.topbar {
-    text-align: center;
-    padding: 14px 16px 16px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-}
+/* messages */
+.msg{display:flex;gap:10px;margin-top:20px;animation:rise .25s ease both}
+.msg.user{justify-content:flex-end}
+.bubble-user{max-width:85%;background:var(--blue);color:#fff;padding:11px 16px;border-radius:20px 20px 6px 20px;font-size:14.5px;line-height:1.45}
+.avatar{flex:none;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden}
+.avatar img{width:22px;height:auto}
+.assistant{flex:1;min-width:0}
+.say{margin:4px 0 12px;font-size:14.5px;line-height:1.55;color:var(--text)}
+.say small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px 20px;box-shadow:0 10px 30px rgba(18,21,40,.06)}
+.card h3{margin:0 0 4px;font:600 18px Sora,sans-serif}
+.card .desc{margin:0 0 6px;color:var(--muted);font-size:13.5px;line-height:1.5}
+label{display:block;font-weight:600;font-size:13px;margin:16px 0 7px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;font:400 15px Inter,sans-serif;background:#fbfbfe;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent;background:#fff}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.req{font-size:12px;color:var(--muted);margin:16px 0 0}
+button.primary,button.secondary{width:100%;border:0;border-radius:14px;padding:15px;margin-top:14px;font:600 15px Inter,sans-serif;cursor:pointer}
+button.primary{background:var(--wa);color:#06260f;display:flex;align-items:center;justify-content:center;gap:8px}
+button.primary:hover{filter:brightness(.95)}
+button.secondary{background:transparent;border:1px solid var(--border);color:var(--text);margin-top:10px}
+.notice{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+.err{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:14px}
+.hidden{display:none!important}
 
-.logo {
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-shadow: 0 0 22px rgba(34, 211, 238, 0.25);
-}
-
-.logo .red {
-    color: var(--red);
-}
-
-.logo .cyan {
-    color: var(--cyan);
-}
-
-.tagline {
-    margin: 6px 0 0;
-    font-size: 14px;
-    color: var(--muted);
-}
-
-/* ---------- Page background with neon streak ---------- */
-.stage {
-    position: relative;
-    overflow: hidden;
-    padding: 34px 16px 40px;
-    background:
-        radial-gradient(ellipse at 85% 0%, rgba(14, 116, 190, 0.55), transparent 55%),
-        radial-gradient(ellipse at 10% 100%, rgba(34, 211, 238, 0.10), transparent 50%),
-        linear-gradient(180deg, #0a1a33 0%, var(--bg-deep) 100%);
-}
-
-.stage::before {
-    content: "";
-    position: absolute;
-    top: 70px;
-    right: -60px;
-    width: 520px;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, #7dd3fc, #e0f2fe);
-    box-shadow: 0 0 18px 4px rgba(56, 189, 248, 0.55);
-    transform: rotate(-24deg);
-    transform-origin: right center;
-    opacity: 0.7;
-    pointer-events: none;
-}
-
-.wrap {
-    position: relative;
-    max-width: 650px;
-    margin: 0 auto;
-}
-
-/* ---------- Section label ---------- */
-.eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 0 0 18px;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--cyan);
-}
-
-.eyebrow::before {
-    content: "";
-    width: 46px;
-    height: 2px;
-    background: var(--cyan);
-}
-
-/* ---------- Glass card ---------- */
-.card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 26px;
-    padding: 24px 20px 26px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-}
-
-label {
-    display: block;
-    font-weight: 600;
-    font-size: 14px;
-    margin: 18px 0 8px;
-    color: var(--text);
-}
-
-.card > label:first-child {
-    margin-top: 0;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    font-size: 15px;
-    background: var(--field);
-    color: var(--text);
-    font-family: inherit;
-}
-
-select option {
-    background: var(--card-solid);
-    color: var(--text);
-}
-
-input::placeholder,
-textarea::placeholder {
-    color: #5f7090;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    outline: 2px solid var(--cyan);
-    outline-offset: 1px;
-    border-color: transparent;
-}
-
-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-/* ---------- Selected form ---------- */
-.form-section {
-    border-top: 1px solid var(--border);
-    margin-top: 24px;
-    padding-top: 20px;
-}
-
-.form-section h3 {
-    margin: 0 0 8px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 24px;
-    color: #fff;
-}
-
-.form-section p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.hint {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.5;
-    margin-top: 6px;
-}
-
-.required-note {
-    font-size: 12px;
-    color: var(--muted);
-    margin: 18px 0 0;
-}
-
-/* ---------- Buttons ---------- */
-button {
-    width: 100%;
-    border: none;
-    border-radius: 14px;
-    padding: 16px;
-    margin-top: 20px;
-    background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
-    color: #04121f;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: filter 0.15s ease;
-}
-
-button:hover {
-    filter: brightness(1.08);
-}
-
-button:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 2px;
-}
-
-button.secondary {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-    margin-top: 10px;
-}
-#submitButton {
-    background: #25D366;
-    color: black;
-}
-
-#submitButton:hover {
-    background: #1ebe5b;
-    filter: none;
-}
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.notice {
-    font-size: 12px;
-    color: var(--muted);
-    margin: 14px 0 0;
-    line-height: 1.6;
-}
-
-.hidden {
-    display: none;
-}
-
-/* ---------- Footer ---------- */
-.footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    padding: 22px 16px 30px;
-    line-height: 1.7;
-    background: var(--bg-deep);
-    border-top: 1px solid var(--border);
-}
-
-@media (max-width: 420px) {
-    .logo { font-size: 20px; }
-    .eyebrow { letter-spacing: 4px; font-size: 14px; }
-    .card { padding: 20px 16px 22px; border-radius: 22px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    button { transition: none; }
-}
+/* composer */
+.composer{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 35%)}
+.composer-in{max-width:728px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 8px 28px rgba(18,21,40,.10)}
+.composer-in:focus-within{border-color:var(--blue)}
+.composer-in select{border:0;background:transparent;padding:10px 4px;font-size:14.5px;color:var(--text);outline:none;flex:1;min-width:0;appearance:none;-webkit-appearance:none}
+.composer-in .go{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#3a3fd6);display:grid;place-items:center;color:#fff;font-size:18px;pointer-events:none}
+.foot{text-align:center;font-size:11.5px;color:var(--muted);padding:0 16px 6px}
+.foot a{color:var(--blue);text-decoration:none;font-weight:500}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><img src="icon.png" alt="Faridi Sky Energy"><b>FARIDI <span>SKY ENERGY</span></b></div>
+    <button class="new hidden" id="newBtn" type="button">+ New report</button>
+  </header>
 
-<header class="topbar">
-    <h1 class="logo"><span class="white">FARIDI SKY ENERGY</span></h1>
-    <p class="tagline">FORMS WITH REQUIRED PARTICULARS</p>
-  
-</header>
+  <main class="thread" id="thread">
+    <section class="hero" id="hero">
+      <img class="logo" src="logo.png" alt="Faridi Sky Energy - your energy solutions">
+      <h1>What would you like to <em>report</em> today?</h1>
+      <p>Pick a form below. I’ll guide you through the required details and prepare your update for WhatsApp.</p>
+      <div id="groups"></div>
+    </section>
+    <div id="chat"></div>
+  </main>
 
-<div class="stage">
-<div class="wrap">
-
-    <h2 class="eyebrow">SYSTEM UPDATE</h2>
-
-    <main class="card">
-
-        <label for="category">Select Form *</label>
-        <select id="category" required>
-            <option value="">-- Choose a form --</option>
-        </select>
-
-        <form id="reportForm" class="hidden">
-
-            <div class="form-section">
-                <h3 id="formTitle"></h3>
-                <p id="formDescription"></p>
-                <div id="fields"></div>
-            </div>
-
-            <p class="required-note">* Required information</p>
-
-            <button type="submit" id="submitButton">
-                Submit via WhatsApp
-            </button>
-
-            <button type="button" class="secondary" id="resetButton">
-                Clear Form
-            </button>
-
-            <p class="notice">
-                After submitting, WhatsApp will open with your update form prepared for sending to Keith.<br>
-           Attach any relevant documents if available.
-            </p>
-
-        </form>
-
-    </main>
-
+  <div class="composer">
+    <div class="foot">Faridi Sky Energy · Provided by <a href="https://yefsatech.online">YefsaTech</a></div>
+    <div class="composer-in">
+      <label for="category" style="position:absolute;left:-9999px">Select form</label>
+      <select id="category" required aria-label="Select form">
+        <option value="">Choose a form to start…</option>
+      </select>
+      <span class="go" aria-hidden="true">↑</span>
+    </div>
+  </div>
 </div>
-</div>
-
-<footer class="footer">
-    Faridi Sky Energy<br>
-    Internal staff communication and record keeping<br>
- Provided by <a href="https://yefsatech.online">YefsaTech</a>
-</footer>
 
 <script>
-
 const WHATSAPP_NUMBER = "256746493603";
 
 const forms = {
@@ -593,181 +362,153 @@ const forms = {
     }
 };
 
+const META = {"expense": ["Finance", "\ud83d\udcb8"], "purchase": ["Stock", "\ud83d\uded2"], "goods": ["Stock", "\ud83d\udce6"], "supplier_payment": ["Finance", "\ud83c\udfe6"], "sale": ["Finance", "\ud83e\uddfe"], "collection": ["Finance", "\ud83d\udcb0"], "movement": ["Stock", "\ud83d\udd04"], "stocktake": ["Stock", "\ud83d\udccb"], "customer": ["Registry", "\ud83d\ude4b"], "supplier": ["Registry", "\ud83d\ude9a"], "product": ["Registry", "\ud83c\udff7\ufe0f"], "attendance": ["People", "\ud83d\udd52"], "leave": ["People", "\ud83c\udf34"], "asset": ["Registry", "\ud83d\udd27"], "general": ["People", "\ud83d\udcac"]};
 
-// Populate the form selection menu.
 const category = document.getElementById("category");
-const reportForm = document.getElementById("reportForm");
-const fieldsContainer = document.getElementById("fields");
+const chat = document.getElementById("chat");
+const hero = document.getElementById("hero");
+const newBtn = document.getElementById("newBtn");
 
+// Dropdown options
 Object.keys(forms).forEach(key => {
-    const option = document.createElement("option");
-    option.value = key;
-    option.textContent = forms[key].title;
-    category.appendChild(option);
+    const o = document.createElement("option");
+    o.value = key; o.textContent = forms[key].title;
+    category.appendChild(o);
 });
 
+// Suggestion chips grouped by area
+const groupsEl = document.getElementById("groups");
+["Finance","Stock","People","Registry"].forEach(g => {
+    const keys = Object.keys(forms).filter(k => META[k][0] === g);
+    if (!keys.length) return;
+    const wrap = document.createElement("div"); wrap.className = "group";
+    wrap.innerHTML = "<h2>" + g + "</h2>";
+    const grid = document.createElement("div"); grid.className = "chips";
+    keys.forEach(k => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "chip";
+        const ic = document.createElement("span"); ic.className = "ic"; ic.textContent = META[k][1];
+        const t = document.createElement("span"); t.textContent = forms[k].title;
+        b.append(ic, t);
+        b.addEventListener("click", () => { category.value = k; openForm(k); });
+        grid.appendChild(b);
+    });
+    wrap.appendChild(grid); groupsEl.appendChild(wrap);
+});
 
-// Build individual form fields.
-function addField(field) {
+function addField(field, container) {
     const [id, label, type, required, extra] = field;
-
     const wrapper = document.createElement("div");
-
-    const labelElement = document.createElement("label");
-    labelElement.htmlFor = "field_" + id;
-    labelElement.textContent = label + (required ? " *" : "");
-
+    const l = document.createElement("label");
+    l.htmlFor = "field_" + id;
+    l.textContent = label + (required ? " *" : "");
     let input;
-
     if (type === "select") {
         input = document.createElement("select");
-
         const empty = document.createElement("option");
-        empty.value = "";
-        empty.textContent = "-- Select an option --";
+        empty.value = ""; empty.textContent = "-- Select an option --";
         input.appendChild(empty);
-
         extra.forEach(item => {
-            const option = document.createElement("option");
-            option.value = item;
-            option.textContent = item;
-            input.appendChild(option);
+            const o = document.createElement("option");
+            o.value = item; o.textContent = item; input.appendChild(o);
         });
-
     } else if (type === "textarea") {
         input = document.createElement("textarea");
-
-        if (extra) {
-            input.placeholder = extra;
-        }
-
+        if (extra) input.placeholder = extra;
     } else {
         input = document.createElement("input");
         input.type = type;
     }
-
-    input.id = "field_" + id;
-    input.name = id;
-    input.required = required;
-
-    if (type === "number") {
-        input.min = "0";
-        input.step = "any";
-    }
-
-    wrapper.appendChild(labelElement);
-    wrapper.appendChild(input);
-
+    input.id = "field_" + id; input.name = id; input.required = required;
+    if (type === "number") { input.min = "0"; input.step = "any"; input.inputMode = "decimal"; }
+    wrapper.append(l, input);
     if (extra && type === "textarea") {
-        const hint = document.createElement("div");
-        hint.className = "hint";
-        hint.textContent = extra;
-        wrapper.appendChild(hint);
+        const h = document.createElement("div"); h.className = "hint"; h.textContent = extra;
+        wrapper.appendChild(h);
     }
-
-    fieldsContainer.appendChild(wrapper);
+    container.appendChild(wrapper);
 }
 
+function openForm(key) {
+    const selected = forms[key];
+    chat.innerHTML = "";
+    if (!selected) { hero.classList.remove("hidden"); newBtn.classList.add("hidden"); return; }
+    hero.classList.add("hidden"); newBtn.classList.remove("hidden");
 
-// Display the selected form.
-category.addEventListener("change", function() {
+    const u = document.createElement("div"); u.className = "msg user";
+    const ub = document.createElement("div"); ub.className = "bubble-user"; ub.textContent = selected.title;
+    u.appendChild(ub);
 
-    fieldsContainer.innerHTML = "";
-    reportForm.reset();
+    const a = document.createElement("div"); a.className = "msg";
+    a.innerHTML = '<div class="avatar"><img src="icon.png" alt=""></div><div class="assistant"></div>';
+    const box = a.querySelector(".assistant");
+    const say = document.createElement("div"); say.className = "say";
+    say.textContent = "Got it. Please fill in the details below.";
+    const sm = document.createElement("small"); sm.textContent = "Fields marked * are required.";
+    say.appendChild(sm);
 
-    const selected = forms[this.value];
+    const form = document.createElement("form"); form.className = "card"; form.noValidate = true;
+    const h = document.createElement("h3"); h.textContent = selected.title;
+    const d = document.createElement("p"); d.className = "desc"; d.textContent = selected.description;
+    const fields = document.createElement("div");
+    form.append(h, d, fields);
+    selected.fields.forEach(f => addField(f, fields));
 
-    if (!selected) {
-        reportForm.classList.add("hidden");
-        return;
-    }
+    const err = document.createElement("div"); err.className = "err hidden"; err.setAttribute("role","alert");
+    const note = document.createElement("p"); note.className = "req"; note.textContent = "* Required information";
+    const submit = document.createElement("button"); submit.type = "submit"; submit.className = "primary";
+    submit.textContent = "Submit via WhatsApp";
+    const clear = document.createElement("button"); clear.type = "button"; clear.className = "secondary";
+    clear.textContent = "Clear form";
+    clear.addEventListener("click", () => { form.reset(); err.classList.add("hidden"); });
+    const n = document.createElement("p"); n.className = "notice";
+    n.innerHTML = "After submitting, WhatsApp will open with your update prepared for sending to Keith.<br>Attach any relevant documents if available.";
+    form.append(err, note, submit, clear, n);
 
-    document.getElementById("formTitle").textContent =
-        selected.title;
+    form.addEventListener("submit", e => { e.preventDefault(); sendReport(selected, err); });
 
-    document.getElementById("formDescription").textContent =
-        selected.description;
+    box.append(say, form);
+    chat.append(u, a);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-    selected.fields.forEach(addField);
+category.addEventListener("change", function () { openForm(this.value); });
+newBtn.addEventListener("click", () => { category.value = ""; openForm(""); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-    reportForm.classList.remove("hidden");
-});
-
-
-// Clear the current form.
-document.getElementById("resetButton").addEventListener("click", function() {
-    reportForm.reset();
-});
-
-
-// Prepare the WhatsApp report.
-reportForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const selected = forms[category.value];
-
-    if (!selected) {
-        alert("Please select a form.");
-        return;
-    }
-
-    // Validate all required fields.
+function sendReport(selected, err) {
+    err.classList.add("hidden");
     for (const field of selected.fields) {
         const input = document.getElementById("field_" + field[0]);
-
         if (field[3] && (!input || !input.value.trim())) {
-            alert("Please complete: " + field[1]);
+            err.textContent = "Please complete: " + field[1];
+            err.classList.remove("hidden");
             if (input) input.focus();
             return;
         }
-
-        if (input && input.type === "number" &&
-            input.value.trim() !== "" &&
-            Number(input.value) < 0) {
-            alert(field[1] + " cannot be negative.");
+        if (input && input.type === "number" && input.value.trim() !== "" && Number(input.value) < 0) {
+            err.textContent = field[1] + " cannot be negative.";
+            err.classList.remove("hidden");
             input.focus();
             return;
         }
     }
 
     let message = "";
-
     message += "*FARIDI SKY ENERGY*\n";
     message += "> SYSTEM UPDATE FORMS\n";
     message += "TYPE: " + selected.title + "\n";
     message += "Date: " + new Date().toLocaleString() + "\n\n";
-
     message += "FORM DETAILS\n";
     message += "----------------------------\n";
-
     selected.fields.forEach(field => {
-
-        const id = field[0];
-        const label = field[1];
-        const input = document.getElementById("field_" + id);
-
-        if (input && input.value.trim()) {
-            message += label + ": " + input.value.trim() + "\n";
-        }
-
+        const input = document.getElementById("field_" + field[0]);
+        if (input && input.value.trim()) message += field[1] + ": " + input.value.trim() + "\n";
     });
-
     message += "\n----------------------------\n";
     message += "Please review and update the management system.\n";
 
-    const whatsappURL =
-        "https://wa.me/" +
-        WHATSAPP_NUMBER +
-        "?text=" +
-        encodeURIComponent(message);
-
-    // Open WhatsApp with the completed report.
-    window.location.href = whatsappURL;
-
-});
-
+    window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+}
 </script>
-
 </body>
 </html>
